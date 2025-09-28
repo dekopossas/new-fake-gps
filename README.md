@@ -28,10 +28,21 @@ Veja o [BACKLOG.md](./BACKLOG.md) para o plano completo de desenvolvimento.
 ## 🎯 MVP Features
 
 - [x] Setup inicial do projeto
-- [ ] Interface principal com mapa
-- [ ] Localização atual real
-- [ ] Simulação de posição GPS
-- [ ] Lista de locais favoritos
+- [x] Interface principal com mapa
+- [x] Localização atual real
+- [x] Simulação de posição GPS
+- [x] Lista de locais favoritos
+- [x] Feedback visual de simulação
+
+## 📱 Como Usar Mock Location no Sistema
+
+Para que a simulação funcione em **todos os apps** do Android:
+
+1. **Ative as Opções do Desenvolvedor**
+2. **Ative "Localizações fictícias"**
+3. **Instale um app auxiliar** (ex: Fake GPS Location)
+
+📖 **Guia completo:** [MOCK_LOCATION_GUIDE.md](./MOCK_LOCATION_GUIDE.md)
 
 ## 🛠 Desenvolvimento
 

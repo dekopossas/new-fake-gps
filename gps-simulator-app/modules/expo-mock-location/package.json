@@ -1,0 +1,21 @@
+{
+  "name": "expo-mock-location",
+  "version": "1.0.0",
+  "description": "Expo module for native mock location functionality",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "expo-module build"
+  },
+  "keywords": [
+    "expo",
+    "mock",
+    "location",
+    "gps"
+  ],
+  "repository": "https://github.com/your-username/expo-mock-location",
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "dependencies": {
+    "expo-modules-core": "*"
+  }
+}
