@@ -1,7 +1,9 @@
 import * as Location from 'expo-location';
 import { LocationData, Coordinates } from '../types/location';
 
-// Interface para Mock Location Provider nativo (futuro)
+// Mock Location será implementado via app auxiliar por enquanto
+
+// Interface para Mock Location Provider nativo
 interface NativeMockLocationProvider {
   setSystemLocation(latitude: number, longitude: number): Promise<boolean>;
   stopSystemLocation(): Promise<void>;
@@ -20,8 +22,17 @@ export class EnhancedLocationService {
   static getInstance(): EnhancedLocationService {
     if (!EnhancedLocationService.instance) {
       EnhancedLocationService.instance = new EnhancedLocationService();
+      // Inicializar provider nativo se disponível
+      EnhancedLocationService.instance.initializeNativeProvider();
     }
     return EnhancedLocationService.instance;
+  }
+
+  private async initializeNativeProvider() {
+    // Por enquanto, módulo nativo não está disponível
+    // O usuário pode usar app auxiliar para mock location system-wide
+    this.nativeProvider = null;
+    console.log('⚠️ Native mock location module disabled for production build');
   }
 
   async requestPermissions(): Promise<boolean> {

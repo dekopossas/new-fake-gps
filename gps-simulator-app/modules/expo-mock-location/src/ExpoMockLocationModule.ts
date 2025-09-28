@@ -1,7 +1,13 @@
 import { NativeModulesProxy } from 'expo-modules-core';
 
-// Import the native module. On web, it will be resolved to ExpoMockLocationModule.web.ts
-// and on native platforms to ExpoMockLocationModule.ts
-import ExpoMockLocationModule from './ExpoMockLocationModule';
+// This will be resolved to the native module on platforms that support it
+declare const ExpoMockLocationModule: {
+  setMockLocation(latitude: number, longitude: number): Promise<boolean>;
+  stopMockLocation(): Promise<void>;
+  isMockLocationEnabled(): Promise<boolean>;
+  addTestProvider(providerName: string): Promise<void>;
+  removeTestProvider(providerName: string): Promise<void>;
+  setTestProviderEnabled(providerName: string, enabled: boolean): Promise<void>;
+};
 
 export default ExpoMockLocationModule ?? NativeModulesProxy.ExpoMockLocation;

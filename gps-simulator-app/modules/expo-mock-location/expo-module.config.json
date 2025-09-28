@@ -1,0 +1,10 @@
+{
+  "platforms": ["android", "ios", "web"],
+  "android": {
+    "srcDir": "android/src/main/java/com/mocklocation",
+    "packageName": "com.mocklocation"
+  },
+  "ios": {
+    "moduleName": "ExpoMockLocationModule"
+  }
+}

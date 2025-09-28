@@ -9,8 +9,8 @@ export interface MockLocationOptions {
   speed?: number;
 }
 
-export async function setMockLocation(options: MockLocationOptions): Promise<void> {
-  return ExpoMockLocationModule.setMockLocation(options);
+export async function setMockLocation(options: MockLocationOptions): Promise<boolean> {
+  return ExpoMockLocationModule.setMockLocation(options.latitude, options.longitude);
 }
 
 export async function stopMockLocation(): Promise<void> {
@@ -29,6 +29,9 @@ export async function removeTestProvider(providerName: string = 'gps'): Promise<
   return ExpoMockLocationModule.removeTestProvider(providerName);
 }
 
-export async function setTestProviderEnabled(providerName: string = 'gps', enabled: boolean = true): Promise<void> {
+export async function setTestProviderEnabled(
+  providerName: string = 'gps',
+  enabled: boolean = true,
+): Promise<void> {
   return ExpoMockLocationModule.setTestProviderEnabled(providerName, enabled);
 }
